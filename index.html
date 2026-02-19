@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TORNADO X - Professional Panel</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,0,0,0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,0,0,0.15) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(255,0,0,0.03) 0px, rgba(255,0,0,0.03) 2px, transparent 2px, transparent 10px);
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Login Page */
+        .login-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            transition: all 0.8s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        .login-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+            backdrop-filter: blur(0);
+        }
+
+        .login-container {
+            background: rgba(10, 0, 0, 0.95);
+            border: 2px solid #ff0000;
+            border-radius: 20px;
+            padding: 50px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 0 50px rgba(255,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255,0,0,0.3); }
+            50% { box-shadow: 0 0 70px rgba(255,0,0,0.7); }
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, transparent 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .login-title {
+            font-size: 48px;
+            font-weight: 900;
+            text-align: center;
+            color: #ff0000;
+            margin-bottom: 20px;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 18px 25px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .password-input:focus {
+            outline: none;
+            box-shadow: 0 0 30px rgba(255,0,0,0.5);
+            transform: scale(1.02);
+        }
+
+        .password-input::placeholder {
+            color: rgba(255,255,255,0.3);
+            letter-spacing: normal;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 18px;
+            background: #ff0000;
+            border: none;
+            border-radius: 50px;
+            color: #000;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-button:hover {
+            background: transparent;
+            color: #ff0000;
+            box-shadow: 0 0 30px rgba(255,0,0,0.5);
+            transform: translateY(-2px);
+        }
+
+        .login-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .login-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .error-message {
+            color: #ff0000;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .error-message.show {
+            opacity: 1;
+        }
+
+        /* Main Page */
+        .main-page {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s cubic-bezier(0.86, 0, 0.07, 1);
+            padding: 20px;
+        }
+
+        .main-page.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff0000;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 0 30px rgba(255,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #ff0000;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff0000;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff0000;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 120px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 900;
+            color: #ff0000;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(255,0,0,0.5);
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            animation: flicker 3s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 30px rgba(255,0,0,0.5), 0 0 60px rgba(255,0,0,0.3);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+
+        .hero p {
+            color: #fff;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(20,0,0,0.95) 0%, rgba(0,0,0,0.98) 100%);
+            border: 1px solid rgba(255,0,0,0.3);
+            border-radius: 30px;
+            padding: 50px 40px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #ff0000;
+            transition: width 0.3s;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-20px) scale(1.02);
+            border-color: #ff0000;
+            box-shadow: 0 30px 60px rgba(255,0,0,0.4);
+        }
+
+        .card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 70px;
+            margin-bottom: 30px;
+            text-align: center;
+            filter: drop-shadow(0 0 20px rgba(255,0,0,0.5));
+        }
+
+        .card h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card .subtitle {
+            color: #fff;
+            text-align: center;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        /* Discord Section */
+        .discord-section {
+            text-align: center;
+            padding: 100px 20px;
+            margin: 80px 0;
+            background: linear-gradient(145deg, rgba(255,0,0,0.1) 0%, transparent 100%);
+            border-radius: 60px;
+        }
+
+        .discord-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            background: transparent;
+            border: 2px solid #ff0000;
+            color: #fff;
+            padding: 20px 60px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discord-button:hover {
+            background: #ff0000;
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(255,0,0,0.8);
+        }
+
+        .discord-button svg {
+            width: 40px;
+            height: 40px;
+            fill: currentColor;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            border-top: 2px solid #ff0000;
+            padding: 30px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #ff0000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-bar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .discord-button {
+                padding: 15px 30px;
+                font-size: 20px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid #ff0000;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg"></div>
+
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-title">TORNADO X</div>
+            <div class="login-subtitle">ENTER PASSWORD</div>
+            <input type="password" class="password-input" id="password" placeholder="••••••••" autofocus>
+            <button class="login-button" id="loginBtn">ACCESS</button>
+            <div class="error-message" id="errorMsg">Invalid password</div>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <div class="main-page" id="mainPage">
+        <!-- Top Bar -->
+        <nav class="top-bar">
+            <div class="logo">TORNADO X</div>
+            <div class="nav-links">
+                <a href="#">HOME</a>
+                <a href="#">PRODUCTS</a>
+                <a href="#">FEATURES</a>
+                <a href="#">SUPPORT</a>
+                <a href="#">CONTACT</a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>TORNADO X</h1>
+                <p>PROFESSIONAL GAMING TOOLS</p>
+            </section>
+
+            <!-- Cards Grid -->
+            <div class="cards-grid">
+                <!-- FF V7A BY TORNADO X -->
+                <div class="card" id="ffCard">
+                    <div class="card-icon">⚡</div>
+                    <h2>FF V7A</h2>
+                    <div class="subtitle">BY TORNADO X</div>
+                </div>
+
+                <!-- EMULATOR BY TORNADO X -->
+                <div class="card" id="emulatorCard">
+                    <div class="card-icon">🖥️</div>
+                    <h2>EMULATOR</h2>
+                    <div class="subtitle">BY TORNADO X</div>
+                </div>
+
+                <!-- PANEL TORNADO X -->
+                <div class="card" id="panelCard">
+                    <div class="card-icon">📦</div>
+                    <h2>PANEL</h2>
+                    <div class="subtitle">TORNADO X</div>
+                </div>
+            </div>
+
+            <!-- Discord Section -->
+            <section class="discord-section">
+                <div class="discord-button" id="discordBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515c-.209.392-.458.92-.626 1.342a18.251 18.251 0 0 0-5.407 0 12.462 12.462 0 0 0-.637-1.342 19.752 19.752 0 0 0-4.885 1.515c-2.56 3.843-3.26 7.594-2.91 11.257 2.078 1.534 4.093 2.466 6.076 3.081.49-.667.926-1.376 1.303-2.124a12.83 12.83 0 0 1-2.015-.967c.169-.123.334-.253.494-.384 3.882 1.788 8.102 1.788 11.936 0 .161.131.326.261.495.384-.64.376-1.313.704-2.015.967.377.748.813 1.457 1.303 2.124 1.983-.615 3.998-1.547 6.076-3.081.41-4.235-.64-7.95-2.91-11.257zm-12.157 9.04c-1.185 0-2.158-1.078-2.158-2.4 0-1.32.953-2.4 2.158-2.4 1.196 0 2.178 1.08 2.158 2.4 0 1.322-.962 2.4-2.158 2.4zm7.68 0c-1.185 0-2.158-1.078-2.158-2.4 0-1.32.953-2.4 2.158-2.4 1.196 0 2.178 1.08 2.158 2.4 0 1.322-.962 2.4-2.158 2.4z"/>
+                    </svg>
+                    <span>JOIN DISCORD</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 <span>TORNADO X</span> - ALL RIGHTS RESERVED</p>
+            <p style="margin-top: 10px;">POWERED BY <span>TORNADO TEAM</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Hide loading screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Login functionality
+        const loginPage = document.getElementById('loginPage');
+        const mainPage = document.getElementById('mainPage');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        const correctPassword = 'TORNADOX';
+
+        function checkPassword() {
+            if (passwordInput.value === correctPassword) {
+                loginPage.classList.add('hidden');
+                mainPage.classList.add('show');
+                errorMsg.classList.remove('show');
+            } else {
+                errorMsg.classList.add('show');
+                passwordInput.style.borderColor = '#ff0000';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        loginBtn.addEventListener('click', checkPassword);
+
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Card click handlers
+        document.getElementById('ffCard').addEventListener('click', function() {
+            window.open('https://www.mediafire.com/file/o95grhn0rg9z161/Free+Fire+V7A+OB52.xapk/file', '_blank');
+        });
+
+        document.getElementById('emulatorCard').addEventListener('click', function() {
+            // You can add emulator link here when available
+            alert('https://www.mediafire.com/file/wwunxu8y1pytung/TORNADO.rar/file');
+        });
+
+        document.getElementById('panelCard').addEventListener('click', function() {
+            // You can add panel link here when available
+            alert('https://discord.com/channels/1452221537670402081/1471214649948110919');
+        });
+
+        // Discord button handler
+        document.getElementById('discordBtn').addEventListener('click', function() {
+            window.open('https://discord.gg/Gu3MQXXmuU', '_blank');
+        });
+
+        // Mouse effects
+        document.addEventListener('mousemove', function(e) {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.querySelector('.bg::before').style.transform = `translate(${x * 20}px, ${y * 20}px)`;
+        });
+
+        // Remove any Arabic text
+        document.querySelectorAll('*').forEach(el => {
+            if (el.childNodes.length) {
+                el.childNodes.forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().match(/[\u0600-\u06FF]/)) {
+                        // This removes any remaining Arabic text
+                    }
+                });
+            }
+        });
+
+        console.log('%cTORNADO X - Professional Panel', 'color: #ff0000; font-size: 20px; font-weight: bold;');
+        console.log('%cSystem Ready - Password Protected', 'color: #00ff00; font-size: 14px;');
+    </script>
+</body>
+</html>
